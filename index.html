@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College Admission Support</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="chat-wrapper">
+    <div class="chat-header">
+        <h2>🎓 College Admission Support</h2>
+        <p>Official Admission Assistance Portal</p>
+    </div>
+
+    <div id="chat-box" class="chat-box"></div>
+
+    <div class="input-area">
+        <input type="text" id="user-input" placeholder="Enter your query..."
+        onkeydown="if(event.key==='Enter') sendMessage()">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+async function sendMessage() {
+    let input = document.getElementById("user-input");
+    let message = input.value;
+
+    if (message.trim() === "") return;
+
+    let chatBox = document.getElementById("chat-box");
+
+    // USER MESSAGE
+    let userBubble = document.createElement("div");
+    userBubble.className = "bubble user-bubble";
+    userBubble.innerText = message;
+    chatBox.appendChild(userBubble);
+
+    input.value = "";
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    // BOT MESSAGE CONTAINER
+    let botContainer = document.createElement("div");
+    botContainer.className = "bot-container";
+
+    // BOT ICON
+    let botIcon = document.createElement("div");
+    botIcon.className = "bot-icon";
+    botIcon.innerText = "🤖";
+
+    // BOT BUBBLE
+    let botBubble = document.createElement("div");
+    botBubble.className = "bubble bot-bubble";
+
+    botContainer.appendChild(botIcon);
+    botContainer.appendChild(botBubble);
+    chatBox.appendChild(botContainer);
+
+    const response = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: message })
+    });
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+
+    while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+
+        botBubble.innerText += decoder.decode(value);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+}
+</script>
+
+</body>
+</html>
+
+

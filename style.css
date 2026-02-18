@@ -1,0 +1,134 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: url("background.jpg") no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Main Chat Container */
+.chat-wrapper {
+    width: 520px;
+    height: 680px;
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.chat-header {
+    background: #4a4a4a;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+}
+
+.chat-header h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.chat-header p {
+    margin-top: 5px;
+    font-size: 13px;
+    opacity: 0.85;
+}
+
+/* Chat Area */
+.chat-box {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background: #f2f2f2;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Message Bubbles */
+.bubble {
+    max-width: 75%;
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 14px;
+    line-height: 1.6;
+    word-wrap: break-word;
+}
+
+/* User Bubble */
+.user-bubble {
+    align-self: flex-end;
+    background: #6e6e6e;
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+/* Bot Container */
+.bot-container {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+/* Bot Icon */
+.bot-icon {
+    width: 32px;
+    height: 32px;
+    background: #9a9a9a;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+}
+
+/* Bot Bubble */
+.bot-bubble {
+    background: white;
+    color: #333;
+    border: 1px solid #d0d0d0;
+    border-bottom-left-radius: 4px;
+}
+
+/* Input Section */
+.input-area {
+    display: flex;
+    padding: 15px;
+    border-top: 1px solid #ddd;
+    background: #fafafa;
+}
+
+input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+input::placeholder {
+    color: #999;
+}
+
+button {
+    margin-left: 10px;
+    padding: 10px 18px;
+    background: #5a5a5a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+button:hover {
+    background: #3f3f3f;
+}
